@@ -19,6 +19,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from meu_app import views
 
 from hello_world.core import views as core_views
 
@@ -26,6 +27,11 @@ urlpatterns = [
     path("", core_views.index),
     path("admin/", admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
+    path('', views.dashboard, name='dashboard'),
+    path('', views.dashboard_equipamentos, name='dashboard_equipamentos'),
+    path('cadastrar/', views.cadastrar_equipamento, name='cadastrar_equipamento'),
+    path('detalhe/<int:id>/', views.detalhe_equipamento, name='detalhe_equipamento'),
+    
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

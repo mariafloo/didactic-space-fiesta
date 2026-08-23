@@ -1,0 +1,50 @@
+{% extends 'meu_app/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestão de Ativos - Dashboard</h2>
+        <a href="{% url 'cadastrar_equipamento' %}" class="btn btn-primary">+ Novo Equipamento</a>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Nº Patrimônio</th>
+                        <th>Tipo</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eq in equipamentos %}
+                    <tr>
+                        <td>{{ eq.id }}</td>
+                        <td><strong>{{ eq.nome }}</strong></td>
+                        <td>{{ eq.numero_patrimonio }}</td>
+                        <td>{{ eq.tipo }}</td>
+                        <td>
+                            {% if eq.em_uso %}
+                            <span class="badge bg-success">Em Uso</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Disponível</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'detalhe_equipamento' eq.id %}" class="btn btn-sm btn-outline-info">Ver Detalhes</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Nenhum equipamento cadastrado até o momento.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
